@@ -1,65 +1,34 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
 private val LightColorScheme = lightColorScheme(
-    primary = NavyPrimary,
+    primary = EmeraldPrimary,
     onPrimary = PureWhite,
-    primaryContainer = SkyContainer,
-    onPrimaryContainer = NavyPrimary,
-    secondary = BlueAccent,
+    primaryContainer = EmeraldContainer,
+    onPrimaryContainer = EmeraldDark,
+    secondary = GoldAccent,
     onSecondary = PureWhite,
-    secondaryContainer = SkyContainerStrong,
-    onSecondaryContainer = NavyPrimaryDark,
-    tertiary = SkyLight,
-    onTertiary = NavyPrimaryDark,
-    background = SoftWhiteBg,
-    onBackground = SlateText,
+    secondaryContainer = GoldSoft,
+    onSecondaryContainer = EmeraldDark,
+    background = ParchmentBg,
+    onBackground = InkDark,
     surface = PureWhite,
-    onSurface = SlateText,
-    surfaceVariant = SkyContainer,
-    onSurfaceVariant = SlateMuted,
-    outline = CardBorder,
-    outlineVariant = Color(0xFFE7EFF7),
-    error = StatusAbsent,
-    onError = PureWhite,
-    errorContainer = StatusAbsentContainer,
-    onErrorContainer = StatusAbsent
-)
-
-private val DarkColorScheme = darkColorScheme(
-    primary = SkyLight,
-    onPrimary = NavyPrimaryDark,
-    primaryContainer = NavySurfaceVariant,
-    onPrimaryContainer = PureWhite,
-    secondary = BlueAccent,
-    onSecondary = PureWhite,
-    secondaryContainer = DarkSurfaceVariant,
-    onSecondaryContainer = SkyContainerStrong,
-    background = DarkBackground,
-    onBackground = DarkTextPrimary,
-    surface = DarkSurface,
-    onSurface = DarkTextPrimary,
-    surfaceVariant = DarkSurfaceVariant,
-    onSurfaceVariant = DarkTextMuted,
-    outline = DarkCardBorder,
-    outlineVariant = Color(0xFF1A3558),
-    error = Color(0xFFF87171),
-    onError = Color(0xFF450A0A),
-    errorContainer = Color(0xFF7F1D1D),
-    onErrorContainer = Color(0xFFFEE2E2)
+    onSurface = InkDark,
+    surfaceVariant = EmeraldContainer,
+    onSurfaceVariant = InkMuted,
+    outline = CardSandBorder,
+    outlineVariant = Color(0xFFF0EAE0)
 )
 
 private fun Color(value: Long) = androidx.compose.ui.graphics.Color(value)
 
-val PaiShapes = Shapes(
+val Juz30Shapes = Shapes(
     small = RoundedCornerShape(8.dp),
     medium = RoundedCornerShape(14.dp),
     large = RoundedCornerShape(20.dp),
@@ -67,16 +36,13 @@ val PaiShapes = Shapes(
 )
 
 @Composable
-fun PaiAttendTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+fun Juz30Theme(
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = PaiTypography,
-        shapes = PaiShapes,
+        colorScheme = LightColorScheme,
+        typography = Juz30Typography,
+        shapes = Juz30Shapes,
         content = content
     )
 }

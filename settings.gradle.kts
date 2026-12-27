@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "PAI Attend"
+rootProject.name = "HafalAku"
 
 include(":app")

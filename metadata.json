@@ -1,6 +1,6 @@
 {
-  "name": "PAI Attend",
-  "description": "Smart Attendance System offline untuk PAUD hingga Perguruan Tinggi di Indonesia dengan absensi QR Code, manajemen izin, laporan PDF & Excel.",
+  "name": "HafalAku",
+  "description": "Aplikasi offline hafalan Al-Qur'an Juz 30 (An-Naba' s.d. An-Nas) lengkap dengan teks Arab Uthmani, terjemahan bahasa Indonesia, dan penanda Hafal / Belum Hafal di setiap ayat.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

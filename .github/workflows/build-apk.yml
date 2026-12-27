@@ -1,4 +1,4 @@
-name: Build PAI Attend APK
+name: Build HafalAku APK
 
 on:
   push:
@@ -44,15 +44,15 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Verify project & build Debug APK
+      - name: Build Debug APK
         run: |
-          ls -la
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk HafalAku.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PAI-Attend-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: HafalAku-APK
+          path: HafalAku.apk
           retention-days: 30

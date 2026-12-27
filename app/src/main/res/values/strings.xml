@@ -1,20 +1,13 @@
 <resources>
-    <string name="app_name">PAI Attend</string>
-    <string name="app_tagline">Smart Attendance System</string>
-    <string name="offline_badge">100% Offline • Data Lokal Perangkat</string>
-    <string name="cd_app_logo">Logo PAI Attend</string>
+    <string name="app_name">HafalAku</string>
     <string name="cd_back">Kembali</string>
-    <string name="cd_menu">Menu</string>
-    <string name="cd_search">Cari</string>
-    <string name="cd_add">Tambah Data</string>
-    <string name="cd_qr_code">Kode QR</string>
-    <string name="cd_scan_qr">Pindai QR Code</string>
-    <string name="cd_share">Bagikan</string>
-    <string name="cd_delete">Hapus</string>
-    <string name="cd_edit">Ubah</string>
-    <string name="cd_filter">Filter</string>
-    <string name="cd_logout">Keluar</string>
-    <string name="cd_attachment">Lampiran bukti</string>
-    <string name="cd_campus_banner">Ilustrasi banner kampus PAI Attend</string>
-    <string name="cd_empty_illustration">Ilustrasi data kosong</string>
+    <string name="cd_search">Cari surah</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+    <string name="cd_banner">Ornamen geometris islami</string>
+    <string name="cd_toggle_translation">Tampilkan atau sembunyikan terjemahan</string>
+    <string name="cd_memorized">Tandai hafal</string>
+    <string name="cd_not_memorized">Tandai belum hafal</string>
+    <string name="cd_mark_all">Tandai semua ayat</string>
+    <string name="cd_reset">Reset hafalan surah</string>
+    <string name="cd_font_size">Ukuran huruf Arab</string>
 </resources>

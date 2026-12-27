@@ -3,26 +3,14 @@ package com.example
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import com.example.data.local.PaiAttendDatabase
-import com.example.data.model.AttendanceMethod
-import com.example.data.model.AttendanceStatus
-import com.example.data.model.AttendanceType
-import com.example.data.repository.DemoDataSeeder
-import com.example.data.repository.PaiAttendRepository
-import com.example.data.repository.RecordAttendanceResult
-import com.example.security.PasswordHasher
-import com.example.utils.DatabaseBackupManager
-import com.example.utils.DateTimeUtils
-import com.example.utils.ExcelReportGenerator
-import com.example.utils.QrCodeGenerator
+import com.example.data.Juz30Database
+import com.example.data.Juz30Repository
+import com.example.data.toArabicDigits
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -32,19 +20,19 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
-class PaiAttendRobolectricTest {
+class Juz30RobolectricTest {
 
     private lateinit var context: Context
-    private lateinit var db: PaiAttendDatabase
-    private lateinit var repo: PaiAttendRepository
+    private lateinit var db: Juz30Database
+    private lateinit var repo: Juz30Repository
 
     @Before
     fun setup() {
         context = ApplicationProvider.getApplicationContext()
-        db = Room.inMemoryDatabaseBuilder(context, PaiAttendDatabase::class.java)
+        db = Room.inMemoryDatabaseBuilder(context, Juz30Database::class.java)
             .allowMainThreadQueries()
             .build()
-        repo = PaiAttendRepository(db.paiAttendDao())
+        repo = Juz30Repository(context, db.memorizationDao())
     }
 
     @After
@@ -53,101 +41,52 @@ class PaiAttendRobolectricTest {
     }
 
     @Test
-    fun appNameMatchesPaiAttend() {
-        assertEquals("PAI Attend", context.getString(R.string.app_name))
+    fun appNameMatchesHafalAku() {
+        assertEquals("HafalAku", context.getString(R.string.app_name))
     }
 
     @Test
-    fun passwordHasherUsesSaltAndRejectsWrongPassword() {
-        val salt1 = PasswordHasher.generateSalt()
-        val salt2 = PasswordHasher.generateSalt()
-        assertNotEquals(salt1, salt2)
+    fun loadsAll37SurahsAnd564AyahsOffline() = runTest {
+        val surahs = repo.loadSurahs()
+        assertEquals(37, surahs.size)
+        assertEquals(78, surahs.first().number)
+        assertEquals(114, surahs.last().number)
+        assertEquals(564, surahs.sumOf { it.ayahs.size })
 
-        val hash = PasswordHasher.hashPassword("Rahasia123", salt1)
-        assertNotEquals("Rahasia123", hash)
-        assertTrue(PasswordHasher.verifyPassword("Rahasia123", salt1, hash))
-        assertFalse(PasswordHasher.verifyPassword("Salah999", salt1, hash))
+        surahs.forEach { surah ->
+            assertEquals(surah.ayahCount, surah.ayahs.size)
+            surah.ayahs.forEach { ayah ->
+                assertTrue("Empty Arabic in ${surah.number}:${ayah.number}", ayah.arabic.isNotBlank())
+                assertTrue("Empty translation in ${surah.number}:${ayah.number}", ayah.translation.isNotBlank())
+            }
+        }
     }
 
     @Test
-    fun seedingAndOfflineAuthenticationWork() = runTest {
-        repo.ensureSeeded()
+    fun memorizationStatusPersistsToggleAndReset() = runTest {
+        val alIkhlas = repo.loadSurahs().first { it.number == 112 }
 
-        val admin = repo.authenticate("admin", DemoDataSeeder.DEMO_PASSWORD_LABEL)
-        assertNotNull(admin)
-        assertEquals("ADMIN_SCHOOL", admin?.role)
+        repo.setAyahStatus(112, 1, isMemorized = true)
+        repo.setAyahStatus(112, 2, isMemorized = false)
 
-        val wrong = repo.authenticate("admin", "wrongpassword")
-        assertNull(wrong)
+        val rows1 = repo.memorizationProgress.first()
+        assertEquals(2, rows1.size)
+        assertTrue(rows1.first { it.ayahNumber == 1 }.isMemorized)
+        assertFalse(rows1.first { it.ayahNumber == 2 }.isMemorized)
 
-        val students = repo.students.first()
-        assertEquals(12, students.size)
+        repo.markAllInSurah(alIkhlas, isMemorized = true)
+        val rows2 = repo.memorizationProgress.first()
+        assertEquals(4, rows2.count { it.isMemorized })
+
+        repo.resetSurah(112)
+        val rows3 = repo.memorizationProgress.first()
+        assertTrue(rows3.isEmpty())
     }
 
     @Test
-    fun duplicateAttendanceIsPreventedWhenStrict() = runTest {
-        repo.ensureSeeded()
-        val inst = repo.institutions.first().first()
-        val stu = repo.students.first().first()
-        val date = DateTimeUtils.daysAgoIso(10)
-
-        val firstAttempt = repo.recordStudentAttendance(
-            institutionId = inst.id,
-            classId = stu.classId!!,
-            student = stu,
-            date = date,
-            type = AttendanceType.DEPARTURE,
-            status = AttendanceStatus.PRESENT,
-            method = AttendanceMethod.QR_CODE,
-            recordedByUserId = 1L,
-            allowUpdateExisting = false
-        )
-        assertTrue(firstAttempt is RecordAttendanceResult.Success)
-
-        val secondAttempt = repo.recordStudentAttendance(
-            institutionId = inst.id,
-            classId = stu.classId!!,
-            student = stu,
-            date = date,
-            type = AttendanceType.DEPARTURE,
-            status = AttendanceStatus.PRESENT,
-            method = AttendanceMethod.QR_CODE,
-            recordedByUserId = 1L,
-            allowUpdateExisting = false
-        )
-        assertTrue(secondAttempt is RecordAttendanceResult.Duplicate)
-    }
-
-    @Test
-    fun qrCodeBitmapAndExcelReportGenerateSuccessfully() = runTest {
-        repo.ensureSeeded()
-        val qrBitmap = QrCodeGenerator.generateQrBitmap("PAI-STU-0081000101", 256)
-        assertNotNull(qrBitmap)
-        assertEquals(256, qrBitmap?.width)
-
-        val inst = repo.institutions.first().first()
-        val records = repo.joinedAttendanceRecords.first()
-        val xlsx = ExcelReportGenerator.generateAttendanceXlsx(
-            context = context,
-            institution = inst,
-            reportTitle = "Laporan Uji",
-            periodLabel = "Hari Ini",
-            records = records
-        )
-        assertTrue(xlsx.exists())
-        assertTrue(xlsx.length() > 1000L)
-    }
-
-    @Test
-    fun backupAndRestorePreserveDatabaseRows() = runTest {
-        repo.ensureSeeded()
-        val originalCount = repo.students.first().size
-        val backupFile = DatabaseBackupManager.exportBackupToFile(context, db.paiAttendDao())
-        assertTrue(backupFile.exists())
-
-        val json = backupFile.readText(Charsets.UTF_8)
-        val restoreResult = DatabaseBackupManager.restoreFromJsonString(json, db.paiAttendDao())
-        assertTrue(restoreResult.isSuccess)
-        assertEquals(originalCount, repo.students.first().size)
+    fun easternArabicDigitsFormatCorrectly() {
+        assertEquals("١", toArabicDigits(1))
+        assertEquals("٤٠", toArabicDigits(40))
+        assertEquals("١١٤", toArabicDigits(114))
     }
 }

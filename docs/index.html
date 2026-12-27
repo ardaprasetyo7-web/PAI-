@@ -4,8 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F4C3A" />
+  <meta name="description" content="HafalAku — Aplikasi hafalan Juz 30 lengkap (37 surah, 564 ayat) dengan terjemahan Indonesia dan penanda hafal / tidak hafal. Tersedia versi Web & APK Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HafalAku — Hafalan Juz 30" />
+  <meta property="og:description" content="37 surah, 564 ayat Juz 30 lengkap dengan arti Indonesia dan penanda hafal / tidak hafal per ayat. Bisa dipakai di web atau unduh APK Android." />
+  <meta property="og:image" content="https://ardaprasetyo7-web.github.io/PAI-/icon.jpg" />
+  <meta name="twitter:card" content="summary" />
   <title>HafalAku — Hafalan Juz 30</title>
   <link rel="icon" href="./icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="./icon.jpg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -140,6 +147,267 @@
       background: var(--gold-light);
       border-radius: 99px;
       transition: width 0.25s ease;
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hero-btn {
+      min-height: 46px;
+      border-radius: 13px;
+      border: none;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .hero-btn:active { transform: scale(0.98); }
+
+    .hero-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .hero-btn.apk {
+      background: var(--gold-light);
+      color: var(--emerald-dark);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-btn.share {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Footer Promo Card */
+    .share-footer {
+      margin: 0 16px 28px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .share-footer h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--emerald-dark);
+    }
+
+    .share-footer p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .share-footer-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .pill-action {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--emerald-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .pill-action.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .pill-action svg { width: 16px; height: 16px; }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(11, 34, 26, 0.56);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--emerald-dark);
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .modal-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-right: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .modal-btn {
+      min-height: 48px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .modal-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .modal-btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .modal-btn.gold {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+      color: var(--emerald-dark);
+    }
+
+    .modal-btn.wa {
+      background: #15803D;
+      border-color: #15803D;
+      color: #fff;
+    }
+
+    .modal-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--emerald-dark);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Controls */
@@ -632,6 +900,243 @@
         return node;
       }
 
+      const DEFAULT_REPO = 'ardaprasetyo7-web/PAI-';
+      const DEFAULT_WEB_URL = 'https://ardaprasetyo7-web.github.io/PAI-/';
+
+      function detectRepoSlug() {
+        try {
+          const host = window.location.hostname || '';
+          if (host.endsWith('.github.io')) {
+            const owner = host.slice(0, -'.github.io'.length);
+            const parts = (window.location.pathname || '').split('/').filter(Boolean);
+            const repo = parts.length > 0 ? parts[0] : owner + '.github.io';
+            if (owner && repo) return owner + '/' + repo;
+          }
+        } catch (_) {}
+        return DEFAULT_REPO;
+      }
+
+      function getWebUrl() {
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            return window.location.origin + window.location.pathname;
+          }
+        } catch (_) {}
+        return DEFAULT_WEB_URL;
+      }
+
+      function getApkDownloadUrl() {
+        return 'https://github.com/' + detectRepoSlug() + '/releases/latest/download/HafalAku.apk';
+      }
+
+      function getReleasePageUrl() {
+        return 'https://github.com/' + detectRepoSlug() + '/releases/latest';
+      }
+
+      function makeSvgIcon(pathD, extraAttrs) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.1');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const paths = Array.isArray(pathD) ? pathD : [pathD];
+        for (const d of paths) {
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', d);
+          svg.appendChild(p);
+        }
+        if (extraAttrs) {
+          Object.keys(extraAttrs).forEach(k => svg.setAttribute(k, extraAttrs[k]));
+        }
+        return svg;
+      }
+
+      const ICONS = {
+        download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+        share: ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8', 'M16 6l-4-4-4 4', 'M12 2v13'],
+        copy: ['M9 9h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z', 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'],
+        wa: ['M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'],
+        ext: ['M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6', 'M15 3h6v6', 'M10 14L21 3']
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const prev = document.querySelector('.toast');
+        if (prev) prev.remove();
+        const t = el('div', 'toast', msg);
+        document.body.appendChild(t);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.remove();
+        }, 2600);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg);
+        } catch (_) {
+          showToast('Gagal menyalin otomatis. Salin link manual.');
+        }
+      }
+
+      function closeModal() {
+        const existing = document.querySelector('.modal-backdrop');
+        if (existing) existing.remove();
+      }
+
+      function openModal(buildContent) {
+        closeModal();
+        const backdrop = el('div', 'modal-backdrop');
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+        const sheet = el('div', 'modal-sheet');
+        sheet.setAttribute('role', 'dialog');
+        sheet.setAttribute('aria-modal', 'true');
+        buildContent(sheet);
+        backdrop.appendChild(sheet);
+        document.body.appendChild(backdrop);
+      }
+
+      function openApkModal() {
+        const apkUrl = getApkDownloadUrl();
+        const relUrl = getReleasePageUrl();
+        openModal((sheet) => {
+          const head = el('div', 'modal-head');
+          head.appendChild(el('h3', '', 'Download HafalAku APK'));
+          const closeBtn = el('button', 'modal-close', '×');
+          closeBtn.setAttribute('aria-label', 'Tutup');
+          closeBtn.addEventListener('click', closeModal);
+          head.appendChild(closeBtn);
+
+          sheet.appendChild(head);
+          sheet.appendChild(el('p', 'modal-desc',
+            'Unduh aplikasi Android HafalAku secara langsung (gratis, 100% offline, tanpa perlu login). Berisi 37 surah & 564 ayat Juz 30 lengkap dengan arti dan penanda hafal / tidak hafal.'));
+
+          const steps = document.createElement('ol');
+          steps.className = 'modal-steps';
+          [
+            'Ketuk tombol Unduh HafalAku.apk di bawah.',
+            'Setelah selesai diunduh, buka file HafalAku.apk dari notifikasi atau folder Download.',
+            'Jika muncul peringatan keamanan, pilih Setelan lalu izinkan instal dari sumber ini.'
+          ].forEach(txt => steps.appendChild(el('li', '', txt)));
+          sheet.appendChild(steps);
+
+          const actions = el('div', 'modal-actions');
+
+          const dlBtn = document.createElement('a');
+          dlBtn.className = 'modal-btn primary';
+          dlBtn.href = apkUrl;
+          dlBtn.setAttribute('download', 'HafalAku.apk');
+          dlBtn.setAttribute('rel', 'noopener noreferrer');
+          dlBtn.append(makeSvgIcon(ICONS.download), el('span', '', 'Unduh HafalAku.apk'));
+
+          const copyApkBtn = el('button', 'modal-btn gold');
+          copyApkBtn.append(makeSvgIcon(ICONS.copy), el('span', '', 'Salin Link Download APK'));
+          copyApkBtn.addEventListener('click', () => {
+            copyText(apkUrl, 'Link APK disalin! Siap dibagikan.');
+          });
+
+          const relBtn = document.createElement('a');
+          relBtn.className = 'modal-btn';
+          relBtn.href = relUrl;
+          relBtn.target = '_blank';
+          relBtn.rel = 'noopener noreferrer';
+          relBtn.append(makeSvgIcon(ICONS.ext), el('span', '', 'Lihat Halaman Rilis GitHub'));
+
+          actions.append(dlBtn, copyApkBtn, relBtn);
+          sheet.appendChild(actions);
+          sheet.appendChild(el('p', 'modal-note',
+            'Catatan: Jika file APK belum tersedia (404), tunggu proses Build HafalAku APK di tab Actions selesai sekitar 3–5 menit.'));
+        });
+      }
+
+      function getShareMessage() {
+        const webUrl = getWebUrl();
+        const apkUrl = getApkDownloadUrl();
+        return 'Assalamu\'alaikum! Yuk muroja\'ah Juz 30 pakai HafalAku — 37 surah & 564 ayat lengkap dengan arti Indonesia dan penanda hafal / tidak hafal.\n\nBuka di Web:\n' + webUrl + '\n\nDownload APK Android:\n' + apkUrl;
+      }
+
+      function openShareModal() {
+        const webUrl = getWebUrl();
+        const apkUrl = getApkDownloadUrl();
+        const shareText = getShareMessage();
+
+        openModal((sheet) => {
+          const head = el('div', 'modal-head');
+          head.appendChild(el('h3', '', 'Bagikan HafalAku'));
+          const closeBtn = el('button', 'modal-close', '×');
+          closeBtn.setAttribute('aria-label', 'Tutup');
+          closeBtn.addEventListener('click', closeModal);
+          head.appendChild(closeBtn);
+
+          sheet.appendChild(head);
+          sheet.appendChild(el('p', 'modal-desc',
+            'Ajak teman-teman muroja\'ah Juz 30 bareng! Mereka bisa langsung buka lewat browser atau unduh aplikasi Android APK.'));
+
+          const actions = el('div', 'modal-actions');
+
+          const waBtn = document.createElement('a');
+          waBtn.className = 'modal-btn wa';
+          waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+          waBtn.target = '_blank';
+          waBtn.rel = 'noopener noreferrer';
+          waBtn.append(makeSvgIcon(ICONS.wa), el('span', '', 'Kirim ke WhatsApp'));
+
+          const copyWebBtn = el('button', 'modal-btn primary');
+          copyWebBtn.append(makeSvgIcon(ICONS.copy), el('span', '', 'Salin Link Web HafalAku'));
+          copyWebBtn.addEventListener('click', () => {
+            copyText(webUrl, 'Link web disalin! Siap dibagikan.');
+          });
+
+          const copyApkBtn = el('button', 'modal-btn gold');
+          copyApkBtn.append(makeSvgIcon(ICONS.download), el('span', '', 'Salin Link Download APK'));
+          copyApkBtn.addEventListener('click', () => {
+            copyText(apkUrl, 'Link download APK disalin!');
+          });
+
+          actions.append(waBtn, copyWebBtn, copyApkBtn);
+          sheet.appendChild(actions);
+        });
+      }
+
+      async function handleShareClick() {
+        const webUrl = getWebUrl();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'HafalAku — Hafalan Juz 30',
+              text: 'Yuk hafalan Juz 30 pakai HafalAku! Bisa dibuka di web atau download APK Android.',
+              url: webUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        openShareModal();
+      }
+
       function render() {
         appEl.innerHTML = '';
         if (state.view === 'detail' && state.surahNumber !== null) {
@@ -670,7 +1175,18 @@
           el('span', '', 'Surah selesai: ' + overall.completedSurahs + '/37')
         );
         pg.append(r1, track, r2);
-        hero.append(heroTop, pg);
+
+        const heroActions = el('div', 'hero-actions');
+        const apkBtn = el('button', 'hero-btn apk');
+        apkBtn.append(makeSvgIcon(ICONS.download), el('span', '', 'Download APK'));
+        apkBtn.addEventListener('click', openApkModal);
+
+        const shareBtn = el('button', 'hero-btn share');
+        shareBtn.append(makeSvgIcon(ICONS.share), el('span', '', 'Bagikan Web'));
+        shareBtn.addEventListener('click', handleShareClick);
+
+        heroActions.append(apkBtn, shareBtn);
+        hero.append(heroTop, pg, heroActions);
         appEl.appendChild(hero);
 
         const controls = el('div', 'controls');
@@ -704,6 +1220,22 @@
         const listEl = el('main', 'list');
         updateSurahItems(listEl);
         appEl.appendChild(listEl);
+
+        const footer = el('section', 'share-footer');
+        footer.append(
+          el('h3', '', 'Bagikan HafalAku ke Teman'),
+          el('p', '', 'Bisa langsung dibuka lewat browser HP tanpa instal, atau pasang versi Android APK untuk pemakaian 100% offline.')
+        );
+        const fBtns = el('div', 'share-footer-btns');
+        const fShare = el('button', 'pill-action primary');
+        fShare.append(makeSvgIcon(ICONS.share), el('span', '', 'Bagikan ke Teman'));
+        fShare.addEventListener('click', handleShareClick);
+        const fApk = el('button', 'pill-action');
+        fApk.append(makeSvgIcon(ICONS.download), el('span', '', 'Download APK'));
+        fApk.addEventListener('click', openApkModal);
+        fBtns.append(fShare, fApk);
+        footer.appendChild(fBtns);
+        appEl.appendChild(footer);
       }
 
       function updateSurahItems(container) {

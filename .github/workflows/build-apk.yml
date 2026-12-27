@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-24.04
@@ -56,3 +59,19 @@ jobs:
           name: HafalAku-APK
           path: HafalAku.apk
           retention-days: 30
+
+      - name: Publish Public Release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest HafalAku.apk --clobber
+            gh release edit latest --latest \
+              --title "HafalAku — APK Android" \
+              --notes "Aplikasi hafalan Juz 30 (37 surah, 564 ayat) lengkap dengan terjemahan Indonesia dan penanda hafal / tidak hafal. 100% offline."
+          else
+            gh release create latest HafalAku.apk \
+              --latest \
+              --title "HafalAku — APK Android" \
+              --notes "Aplikasi hafalan Juz 30 (37 surah, 564 ayat) lengkap dengan terjemahan Indonesia dan penanda hafal / tidak hafal. 100% offline."
+          fi

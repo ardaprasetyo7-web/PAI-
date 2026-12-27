@@ -1,0 +1,6 @@
+{
+  "name": "PAI Attend",
+  "description": "Smart Attendance System offline untuk PAUD hingga Perguruan Tinggi di Indonesia dengan absensi QR Code, manajemen izin, laporan PDF & Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
